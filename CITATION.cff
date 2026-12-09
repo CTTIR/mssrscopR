@@ -7,6 +7,10 @@ doi: 10.5281/zenodo.24426376
 authors:
   - family-names: Heller
     given-names: "R."
+  - family-names: Etrich
+    given-names: Mike
+  - family-names: Nica
+    given-names: Robert
 repository-code: "https://github.com/CTTIR/mssrscopR"
 url: "https://cttir.github.io/mssrscopR/"
 license: MIT
