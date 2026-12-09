@@ -5,7 +5,7 @@ Authors@R:
     person("R.", "Heller",
            email = "raban.heller@uni-ulm.de",
            role = c("aut", "cre", "cph"),
-      comment = c(affiliation = "Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin"))
+      comment = c(affiliation = "Ulm University"))
 Description: Computes the single-frame Mean-Shift Super-Resolution (MSSR)
     structure map of Torres-Garcia et al. (2022) <doi:10.1038/s41467-022-34693-9>
     with an independently written implementation that keeps the input
