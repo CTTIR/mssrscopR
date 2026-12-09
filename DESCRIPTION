@@ -2,10 +2,10 @@ Package: mssrscopR
 Title: Single-Frame Mean-Shift Super-Resolution Structure Maps
 Version: 0.3.0
 Authors@R: c(
-    person("R.", "Heller", , "raban.heller@uni-ulm.de", role = c("aut", "cre", "cph"),
-      comment = c(affiliation = "Ulm University")),
     person("Mike", "Etrich", role = "aut"),
-    person("Robert", "Nica", role = "aut")
+    person("Robert", "Nica", role = "aut"),
+    person("R.", "Heller", , "raban.heller@uni-ulm.de", role = c("aut", "cre", "cph"),
+      comment = c(affiliation = "Ulm University"))
   )
 Description: Computes the single-frame Mean-Shift Super-Resolution (MSSR)
     structure map of Torres-Garcia et al. (2022) <doi:10.1038/s41467-022-34693-9>
