@@ -3,8 +3,8 @@
 ![mssrscopR logo](figures/logo.svg)![mssrscopR
 logo](figures/logo-dark.svg)
 
-All images here are synthetic and generated in this document, so the
-true scene is known.
+All images are generated synthetically within this document. The
+underlying scene is therefore known.
 
 ## The operator
 
@@ -56,9 +56,9 @@ res$transform$spacing
 #> 0.5 0.5
 ```
 
-How far does the separation go? Compare the value at the midpoint
-between the two sources with the value at a source centre, in the input
-and in the MSSR map (values below 1 mean a dip between the sources):
+To assess separation, compare the value midway between the two sources
+with that at a source centre, both in the input and in the MSSR map
+(values below 1 indicate a dip between the sources):
 
 ``` r
 
@@ -175,20 +175,21 @@ With noise, the mean shift also responds to noise maxima: single sources
 and short rods can break into several peaks, one source can look like a
 pair, and dim sources are lost first. An `fwhm` smaller than the true
 PSF makes false pairs more likely, and higher `order` values add
-further, mostly weak, maxima. Compare results with the input, and test
-settings on a synthetic noisy scene of known content that resembles your
-data.
+further, mostly weak, maxima. Compare the results with the input and
+evaluate the settings on a synthetic noisy scene of known content
+resembling the data under investigation.
 
 These failure modes are why the outputs are **not quantitative**;
 `res$diagnostics$quantitative` is always `FALSE`.
 
 ## Several channels or bands
 
-[`mssr()`](https://cttir.github.io/mssrscopR/reference/mssr.md) takes
-one 2D frame, so multichannel and spectral data are processed one
-channel at a time, and each channel gets its own structure map. Here
-channel `b` holds the same two sources as channel `a`, but its second
-source is half as bright; `0.5 * a` is a scaled copy of `a`:
+As [`mssr()`](https://cttir.github.io/mssrscopR/reference/mssr.md)
+accepts one 2D frame, multichannel and spectral data are processed
+separately for each channel. A separate structure map is obtained for
+each channel. Here channel `b` holds the same two sources as channel
+`a`, but its second source is half as bright; `0.5 * a` is a scaled copy
+of `a`:
 
 ``` r
 
@@ -250,9 +251,9 @@ attr(wide, "tie_fraction")
 #> [1] 0.8901961
 ```
 
-Selecting pixels this way changes the measured population. It is not
-known to improve any downstream analysis, so evaluate it for your own
-task.
+Selecting pixels this way changes the measured population. An
+improvement in subsequent analyses has not been established. Its utility
+should therefore be assessed for the intended application.
 
 ## Degenerate input and unsupported requests
 

@@ -109,8 +109,8 @@
 <p><img class="cttir-vignette-logo-light" src="figures/logo.svg" alt="mssrscopR logo" width="120" height="139"><img class="cttir-vignette-logo-dark" src="figures/logo-dark.svg" alt="mssrscopR logo" width="120" height="139"></p>
 </div>
 <!-- cttir-vignette-logo: end -->
-<p>All images here are synthetic and generated in this document, so the
-true scene is known.</p>
+<p>All images are generated synthetically within this document. The
+underlying scene is therefore known.</p>
 <div class="section level2">
 <h2 id="the-operator">The operator<a class="anchor" aria-label="anchor" href="#the-operator"></a>
 </h2>
@@ -147,9 +147,9 @@ places them in input-pixel units, and the field of view stays
 <span><span class="va">res</span><span class="op">$</span><span class="va">transform</span><span class="op">$</span><span class="va">spacing</span></span>
 <span><span class="co">#&gt; row col </span></span>
 <span><span class="co">#&gt; 0.5 0.5</span></span></code></pre></div>
-<p>How far does the separation go? Compare the value at the midpoint
-between the two sources with the value at a source centre, in the input
-and in the MSSR map (values below 1 mean a dip between the sources):</p>
+<p>To assess separation, compare the value midway between the two
+sources with that at a source centre, both in the input and in the MSSR
+map (values below 1 indicate a dip between the sources):</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mid_ratio</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">sep</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">pair</span><span class="op">(</span><span class="va">sep</span><span class="op">)</span></span>
@@ -240,9 +240,9 @@ near its ends, with a lower interior:</p>
 sources and short rods can break into several peaks, one source can look
 like a pair, and dim sources are lost first. An <code>fwhm</code>
 smaller than the true PSF makes false pairs more likely, and higher
-<code>order</code> values add further, mostly weak, maxima. Compare
-results with the input, and test settings on a synthetic noisy scene of
-known content that resembles your data.</p>
+<code>order</code> values add further, mostly weak, maxima. Compare the
+results with the input and evaluate the settings on a synthetic noisy
+scene of known content resembling the data under investigation.</p>
 <p>These failure modes are why the outputs are <strong>not
 quantitative</strong>; <code>res$diagnostics$quantitative</code> is
 always <code>FALSE</code>.</p>
@@ -250,11 +250,12 @@ always <code>FALSE</code>.</p>
 <div class="section level2">
 <h2 id="several-channels-or-bands">Several channels or bands<a class="anchor" aria-label="anchor" href="#several-channels-or-bands"></a>
 </h2>
-<p><code><a href="../reference/mssr.html">mssr()</a></code> takes one 2D frame, so multichannel and spectral
-data are processed one channel at a time, and each channel gets its own
-structure map. Here channel <code>b</code> holds the same two sources as
-channel <code>a</code>, but its second source is half as bright;
-<code>0.5 * a</code> is a scaled copy of <code>a</code>:</p>
+<p>As <code><a href="../reference/mssr.html">mssr()</a></code> accepts one 2D frame, multichannel and
+spectral data are processed separately for each channel. A separate
+structure map is obtained for each channel. Here channel <code>b</code>
+holds the same two sources as channel <code>a</code>, but its second
+source is half as bright; <code>0.5 * a</code> is a scaled copy of
+<code>a</code>:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu">spot</span><span class="op">(</span><span class="fl">16</span>, <span class="fl">14</span><span class="op">)</span> <span class="op">+</span> <span class="fu">spot</span><span class="op">(</span><span class="fl">16</span>, <span class="fl">26</span><span class="op">)</span> <span class="op">+</span> <span class="fl">0.05</span>, <span class="fl">31</span>, <span class="fl">41</span><span class="op">)</span></span>
 <span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu">spot</span><span class="op">(</span><span class="fl">16</span>, <span class="fl">14</span><span class="op">)</span> <span class="op">+</span> <span class="fu">spot</span><span class="op">(</span><span class="fl">16</span>, <span class="fl">26</span>, <span class="fl">0.5</span><span class="op">)</span> <span class="op">+</span> <span class="fl">0.05</span>, <span class="fl">31</span>, <span class="fl">41</span><span class="op">)</span></span>
@@ -303,9 +304,9 @@ of the mask, which <code><a href="../reference/mssr_mask.html">mssr_mask()</a></
 <span><span class="co">#&gt; of the highest. Choose a smaller `fraction` or a `region`.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">wide</span>, <span class="st">"tie_fraction"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.8901961</span></span></code></pre></div>
-<p>Selecting pixels this way changes the measured population. It is not
-known to improve any downstream analysis, so evaluate it for your own
-task.</p>
+<p>Selecting pixels this way changes the measured population. An
+improvement in subsequent analyses has not been established. Its utility
+should therefore be assessed for the intended application.</p>
 </div>
 <div class="section level2">
 <h2 id="degenerate-input-and-unsupported-requests">Degenerate input and unsupported requests<a class="anchor" aria-label="anchor" href="#degenerate-input-and-unsupported-requests"></a>

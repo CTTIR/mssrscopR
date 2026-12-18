@@ -109,12 +109,12 @@
 <p><img class="cttir-vignette-logo-light" src="figures/logo.svg" alt="mssrscopR logo" width="120" height="139"><img class="cttir-vignette-logo-dark" src="figures/logo-dark.svg" alt="mssrscopR logo" width="120" height="139"></p>
 </div>
 <!-- cttir-vignette-logo: end -->
-<p>Temporal MSSR (t-MSSR) computes the single-frame MSSR map of every
-frame of a sequence and then reduces the stack of maps pixel by pixel
-with one temporal function (Torres-Garcia et al. 2022, Fig. 7a and
-Supplementary Note 5.2). <code><a href="../reference/mssr_temporal.html">mssr_temporal()</a></code> does this with the
-definitions of Supplementary Table S2. Everything here is synthetic and
-generated in this document.</p>
+<p>Temporal MSSR (t-MSSR) computes a single-frame MSSR map for each
+frame of the sequence. The resulting stack of maps is then reduced pixel
+by pixel using a single temporal function (Torres-Garcia et al. 2022,
+Fig. 7a and Supplementary Note 5.2). <code><a href="../reference/mssr_temporal.html">mssr_temporal()</a></code> does
+this with the definitions of Supplementary Table S2. Everything here is
+synthetic and generated in this document.</p>
 <div class="section level2">
 <h2 id="a-synthetic-sequence">A synthetic sequence<a class="anchor" aria-label="anchor" href="#a-synthetic-sequence"></a>
 </h2>
@@ -134,9 +134,10 @@ background.</p>
 <span><span class="op">}</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">frames</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 20 20 60</span></span></code></pre></div>
-<p><code><a href="../reference/mssr_temporal.html">mssr_stack()</a></code> stores the per-frame maps, so the
-statistics below need MSSR only once per frame. Every per-frame setting
-means what it means in <code><a href="../reference/mssr.html">mssr()</a></code>.</p>
+<p>As <code><a href="../reference/mssr_temporal.html">mssr_stack()</a></code> retains the individual frame maps,
+calculation of the following statistics requires only one MSSR
+computation per frame. Every per-frame setting means what it means in
+<code><a href="../reference/mssr.html">mssr()</a></code>.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mssr_temporal.html">mssr_stack</a></span><span class="op">(</span><span class="va">frames</span>, fwhm <span class="op">=</span> <span class="fl">3</span>, amp <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="va">s</span></span>

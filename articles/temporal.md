@@ -3,10 +3,10 @@
 ![mssrscopR logo](figures/logo.svg)![mssrscopR
 logo](figures/logo-dark.svg)
 
-Temporal MSSR (t-MSSR) computes the single-frame MSSR map of every frame
-of a sequence and then reduces the stack of maps pixel by pixel with one
-temporal function (Torres-Garcia et al. 2022, Fig. 7a and Supplementary
-Note 5.2).
+Temporal MSSR (t-MSSR) computes a single-frame MSSR map for each frame
+of the sequence. The resulting stack of maps is then reduced pixel by
+pixel using a single temporal function (Torres-Garcia et al. 2022, Fig.
+7a and Supplementary Note 5.2).
 [`mssr_temporal()`](https://cttir.github.io/mssrscopR/reference/mssr_temporal.md)
 does this with the definitions of Supplementary Table S2. Everything
 here is synthetic and generated in this document.
@@ -33,9 +33,11 @@ dim(frames)
 #> [1] 20 20 60
 ```
 
+As
 [`mssr_stack()`](https://cttir.github.io/mssrscopR/reference/mssr_temporal.md)
-stores the per-frame maps, so the statistics below need MSSR only once
-per frame. Every per-frame setting means what it means in
+retains the individual frame maps, calculation of the following
+statistics requires only one MSSR computation per frame. Every per-frame
+setting means what it means in
 [`mssr()`](https://cttir.github.io/mssrscopR/reference/mssr.md).
 
 ``` r
