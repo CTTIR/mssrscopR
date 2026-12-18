@@ -1,13 +1,14 @@
 # Method concordance
 
-The official supplementary methods for Torres-García et al. (2022) were reviewed
-against engine `mssr_r_rev3` on 24 October 2026 and re-checked against the
-article, the supplement and the pinned R and Python scripts on 27 October 2026.
-This comparison documents the defined single-frame operator and its differences
-from the authors' code. The MATLAB code and the Fiji plugin were not compared for
-the single-frame operator. The temporal definitions (29 October 2026) were
-checked against Supplementary Table S2 and all four author implementations; the
-MATLAB code and the Fiji plugin were read for them, not run.
+The official supplementary methods for Torres-García et al. (2022) were
+reviewed against engine `mssr_r_rev3` on 24 October 2026 and re-checked
+against the article, the supplement and the pinned R and Python scripts on 27
+October 2026. The comparison documents the definition of the single-frame
+operator and the differences between this operator and the authors' code. The
+MATLAB code and the Fiji plugin were not compared for the single-frame
+operator. The temporal definitions (29 October 2026) were checked against
+Supplementary Table S2 and all four author implementations; the MATLAB code
+and the Fiji plugin were read for them, not run.
 
 Sources:
 
