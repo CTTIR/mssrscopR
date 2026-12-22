@@ -3,6 +3,9 @@
 ![mssrscopR logo](figures/logo.svg)![mssrscopR
 logo](figures/logo-dark.svg)
 
+The Zenodo DOI `10.5281/zenodo.24426376` is reserved for `mssrscopR` and
+will resolve after publication.
+
 Temporal MSSR (t-MSSR) computes a single-frame MSSR map for each frame
 of the sequence. The resulting stack of maps is then reduced pixel by
 pixel using a single temporal function (Torres-Garcia et al. 2022, Fig.
