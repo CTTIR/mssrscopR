@@ -15,7 +15,8 @@ bibentry(
 bibentry(
   bibtype = "Manual",
   title = "mssrscopR: Single-Frame Mean-Shift Super-Resolution Structure Maps",
-  author = person("R.", "Heller", email = "raban.heller@uni-ulm.de", role = c("aut", "cre")),
+  author = person("R.", "Heller", email = "raban.heller@uni-ulm.de", role = c("aut", "cre"),
+                  comment = c(ORCID = "0000-0001-8006-9742")),
   year = "2026",
   note = paste("R package version", meta$Version),
   url = "https://github.com/CTTIR/mssrscopR"

@@ -1,5 +1,6 @@
 ---
 title: "Method concordance"
+author: "R. Heller ([ORCID 0000-0001-8006-9742](https://orcid.org/0000-0001-8006-9742))"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Method concordance}
@@ -30,6 +31,8 @@ resource_files:
   <img class="cttir-vignette-logo-dark" src="figures/logo-dark.svg" alt="mssrscopR logo" width="120" height="139" />
 </div>
 <!-- cttir-vignette-logo: end -->
+
+The Zenodo DOI `10.5281/zenodo.24426376` is reserved for `mssrscopR` and will resolve after publication.
 
 ```{r concordance, echo = FALSE, results = 'asis'}
 source_file <- file.path("..", "tools", "qualification", "METHOD_CONCORDANCE.md")
